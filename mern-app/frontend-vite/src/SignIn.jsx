@@ -1,0 +1,79 @@
+import React, { useState } from "react";
+import logo from "./logo.png"; // since both are in src/
+
+export default function SignIn({ onSignIn }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = () => {
+    // Here you can add actual login validation logic
+    // For now, we just move to onboarding
+    if (email && password) {
+      onSignIn(); // Trigger the App.jsx callback
+    } else {
+      alert("Please enter email and password");
+    }
+  };
+
+  const handleAnonymousLogin = () => {
+    onSignIn(); // Directly move to onboarding
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-green-50 to-blue-50">
+      <div className="w-full max-w-md px-6 text-center relative">
+        {/* Logo Top Left */}
+        <div className="absolute top-4 left-6 flex items-center space-x-2"></div>
+
+        <img
+          src={logo}
+          alt="vriksham Logo"
+          className="h-22 w-32 ml-35 items-center justify-center"
+        />
+        <h1 className="text-2xl font-bold text-gray-800 mb-2">
+          {" "}
+          Welcome to Vriksham
+        </h1>
+        <p className="text-gray-600 text-sm mb-6">
+          Join the gamified environmental education platform designed for
+          students and institutes. Learn, explore, and take action for a
+          sustainable future!
+        </p>
+
+        {/* Form */}
+        <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+
+          <button
+            type="button"
+            onClick={handleLogin}
+            className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-md"
+          >
+            Sign in
+          </button>
+        </form>
+
+        {/* Sign Up link */}
+        <div className="mt-3 text-sm text-gray-600">
+          Don’t have an account?{" "}
+          <a href="/signup" className="text-indigo-600 font-medium">
+            Sign up instead
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
